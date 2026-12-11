@@ -1,0 +1,449 @@
+
+==============================================================================
+SHAPE
+==============================================================================
+ph_reviews_2025.csv    rows   212,005   cols 13
+ph_restos_2025.csv     rows    12,409   cols 6
+restos.csv             rows       819   cols 8
+
+==============================================================================
+MISSING VALUES  (columns with any missing)
+==============================================================================
+
+ph_reviews_2025.csv:
+           n   pct
+text       3  0.0%
+rider  84483 39.8%
+
+ph_restos_2025.csv:
+           n  pct
+FoodType  91 0.7%
+
+restos.csv:
+           n  pct
+Location  11 1.3%
+
+==============================================================================
+DUPLICATES
+==============================================================================
+ph_reviews_2025.csv: fully duplicated rows 0   duplicated uuid 0
+ph_restos_2025.csv: rows sharing a StoreId 134  (rows 12,409, unique StoreId 12,342)
+
+==============================================================================
+RATING DISTRIBUTION  (column 'overall')
+==============================================================================
+present 212,005 (100.0%)   mean 3.14
+overall
+1    66521
+2    19757
+3    25371
+4    19261
+5    81095
+
+3-class distribution:
+               n       pct
+_overall                  
+Positive  100356  0.473366
+Negative   86278  0.406962
+Neutral    25371  0.119672
+
+>> MAJORITY-CLASS BASELINE = 47.3%  (always predict 'Positive')
+
+==============================================================================
+LANGUAGE MIX  (Tagalog vs Bisaya markers)
+==============================================================================
+Reviews with text, joined to a store: 212,002
+Tagalog markers : 72,816 (34.3%)
+Bisaya markers  : 17,978 (8.5%)
+Both            : 14,537
+Pure English    : 135,745 (64.0%)
+
+Bisaya share by city (top 12 cities by volume):
+                              n  bisaya_pct
+City                                       
+manila                    26545    0.075193
+quezon city               25779    0.069165
+makati city               23995    0.048593
+cebu city                 21918    0.128205
+davao city davao del sur  18834    0.183179
+taguig city               16224    0.056644
+pasig city                12781    0.060715
+mandaluyong city          12073    0.058892
+marikina                  10741    0.071688
+pasay city                10048    0.066979
+malolos bulacan            8916    0.086698
+muntinlupa city            5646    0.069961
+
+==============================================================================
+NUMBERS TO PRESENT
+==============================================================================
+Reviews 212,005 x 14 cols | stores 12,409 (12,342 unique StoreId)
+Missing review text: 3 | duplicated uuid: 0 | StoreId duplicate rows: 134
+Sentiment: Positive 47.3%, Negative 40.7%, Neutral 12.0% | majority baseline 47.3%
+Language: Tagalog 34.3%, Bisaya 8.5%, pure English 64.0%
+(.venv) PS C:\Users\Jhay Manangan\OneDrive\Documents\Visual Studio Codies\Elective4\Elective4---Sentiment-Analysis> 
+============================================================================================================================================================
+python 02_build_dataset.py
+============================================================================================================================================================
+==============================================================================
+LOAD
+==============================================================================
+stores  (12409, 6)
+reviews (212005, 13)
+
+==============================================================================
+DUPLICATE StoreId AUDIT
+==============================================================================
+Duplicate StoreId rows dataset-wide: 134
+...of which belong to Jollibee: 0
+>> Jollibee is unaffected. Safe to dedupe.
+
+==============================================================================
+FILTER TO Jollibee
+==============================================================================
+Matched 35 stores.
+StoreId                           CompleteStoreName                           Branch                     City
+   ywvy               Jollibee - AB Fernandez Reloc               AB Fernandez Reloc       dagupan pangasinan
+   f8uo                      Jollibee - Acacia Lane                      Acacia Lane         mandaluyong city
+   z5dp               Jollibee - Ayala Mall Circuit               Ayala Mall Circuit              makati city
+   n5yh          Jollibee - Baclaran Bagong Milenyo          Baclaran Bagong Milenyo               pasay city
+   r8rs                        Jollibee - Baliuag 1                        Baliuag 1          malolos bulacan
+   r2le                  Jollibee - Bocaue Lolomboy                  Bocaue Lolomboy          malolos bulacan
+   n2gn                    Jollibee - Cebu Ayala L3                    Cebu Ayala L3                cebu city
+   q9rg                Jollibee - Cebu Basak mactan                Cebu Basak mactan      lapu-lapu city cebu
+   q0ey                     Jollibee - Cebu Gorordo                     Cebu Gorordo                cebu city
+   q5zo                   Jollibee - Cebu Lapu-lapu                   Cebu Lapu-lapu      lapu-lapu city cebu
+   wui0                  Jollibee - Davao Magsaysay                  Davao Magsaysay davao city davao del sur
+   s6qe                         Jollibee - Domestic                         Domestic               pasay city
+   u8in                         Jollibee - Dragon 8                         Dragon 8                   manila
+   t8qx                      Jollibee - EDSA Kamias                      EDSA Kamias              quezon city
+   r0iu                    Jollibee - Edsa Guevarra                    Edsa Guevarra         mandaluyong city
+   p8br        Jollibee - Gaisano Grand mall mactan        Gaisano Grand mall mactan                cebu city
+   s5rh                     Jollibee - Gil Fernando                     Gil Fernando                 marikina
+   q7og                       Jollibee - Greenhills                       Greenhills                 san juan
+   m7kk                  Jollibee - Koronadal HW DT                  Koronadal HW DT koronadal south cotabato
+   v5so                 Jollibee - Koronadal HW DT2                 Koronadal HW DT2 koronadal south cotabato
+   i5mm                   Jollibee - Lianas Alabang                   Lianas Alabang          muntinlupa city
+   s5pd             Jollibee - Lucky Gold Lifehomes             Lucky Gold Lifehomes               pasig city
+   hb3e                 Jollibee - ML Quezon Taguig                 ML Quezon Taguig              taguig city
+   q7ru                    Jollibee - Makati Avenue                    Makati Avenue              makati city
+   q4um                   Jollibee - Marikina Bayan                   Marikina Bayan                 marikina
+   m4dk                         Jollibee - Ormoc DT                         Ormoc DT              ormoc leyte
+   s0dm                   Jollibee - Phoenix Lanang                   Phoenix Lanang davao city davao del sur
+   t4de                  Jollibee - Puregold E. Rod                  Puregold E. Rod              quezon city
+   i8ss               Jollibee - Robinsons Valencia               Robinsons Valencia        valencia bukidnon
+   m6al Jollibee - Rockwell Business Center Tower 3 Rockwell Business Center Tower 3               pasig city
+   v4sm                Jollibee - SM Center Dagupan                SM Center Dagupan       dagupan pangasinan
+   k1lr                  Jollibee - SM Center Ormoc                  SM Center Ormoc              ormoc leyte
+   y7sb          Jollibee - South Park Mall L1 MMMU          South Park Mall L1 MMMU          muntinlupa city
+   s6xt                  Jollibee - Taft Drive Thru                  Taft Drive Thru                   manila
+   s6ni                  Jollibee - The Mind Museum                  The Mind Museum              taguig city
+
+==============================================================================
+JOIN
+==============================================================================
+Reviews for Jollibee: 6491
+Duplicate uuids removed: 0
+
+==============================================================================
+LABELS AND FLAGS
+==============================================================================
+              n       pct
+sentiment                
+Negative   3166  0.487827
+Positive   2689  0.414330
+Neutral     635  0.097843
+
+==============================================================================
+LANGUAGE SCOPE  (drop Bisaya reviews)
+==============================================================================
+Bisaya reviews dropped: 168 of 6,490 (2.6%)
+                          dropped
+City                             
+cebu city                      57
+lapu-lapu city cebu            48
+davao city davao del sur       35
+ormoc leyte                    16
+valencia bukidnon               9
+koronadal south cotabato        3
+
+==============================================================================
+NEAR-DUPLICATE SPAM
+==============================================================================
+Repeated texts of >= 4 words dropped as spam: 35
+Short texts still repeated (kept, grouped at split time): 588
+
+==============================================================================
+BRANCH VIABILITY
+==============================================================================
+StoreId                           Branch                     City  n_reviews  n_negative  n_neutral  n_positive  mean_rating  pct_negative  usable
+   p8br        Gaisano Grand mall mactan                cebu city        503         200         46         257     3.224652      0.397614    True
+   s0dm                   Phoenix Lanang davao city davao del sur        433         220         39         174     2.806005      0.508083    True
+   q7ru                    Makati Avenue              makati city        401         256         41         104     2.274314      0.638404    True
+   s5rh                     Gil Fernando                 marikina        356         119         25         212     3.530899      0.334270    True
+   s5pd             Lucky Gold Lifehomes               pasig city        309         170         35         104     2.608414      0.550162    True
+   f8uo                      Acacia Lane         mandaluyong city        298         138         34         126     2.929530      0.463087    True
+   q5zo                   Cebu Lapu-lapu      lapu-lapu city cebu        293         165         25         103     2.631399      0.563140    True
+   q9rg                Cebu Basak mactan      lapu-lapu city cebu        278         104         29         145     3.330935      0.374101    True
+   s6qe                         Domestic               pasay city        259         118         25         116     2.980695      0.455598    True
+   n2gn                    Cebu Ayala L3                cebu city        249         136         31          82     2.590361      0.546185    True
+   m7kk                  Koronadal HW DT koronadal south cotabato        248         106         21         121     3.165323      0.427419    True
+   q0ey                     Cebu Gorordo                cebu city        214         105         20          89     2.892523      0.490654    True
+   r0iu                    Edsa Guevarra         mandaluyong city        213         115         35          63     2.525822      0.539906    True
+   r2le                  Bocaue Lolomboy          malolos bulacan        212          90         21         101     3.136792      0.424528    True
+   v5so                 Koronadal HW DT2 koronadal south cotabato        208          68         23         117     3.461538      0.326923    True
+   s6xt                  Taft Drive Thru                   manila        177         112         22          43     2.276836      0.632768    True
+   z5dp               Ayala Mall Circuit              makati city        165         106         20          39     2.236364      0.642424    True
+   y7sb          South Park Mall L1 MMMU          muntinlupa city        163          79         21          63     2.840491      0.484663    True
+   m4dk                         Ormoc DT              ormoc leyte        151          64         16          71     3.092715      0.423841    True
+   s6ni                  The Mind Museum              taguig city        141          82         20          39     2.397163      0.581560    True
+   q4um                   Marikina Bayan                 marikina        122          72          4          46     2.606557      0.590164    True
+   wui0                  Davao Magsaysay davao city davao del sur        114          53         10          51     3.026316      0.464912    True
+   t4de                  Puregold E. Rod              quezon city         94          53          9          32     2.606383      0.563830    True
+   t8qx                      EDSA Kamias              quezon city         93          62          8          23     2.268817      0.666667    True
+   hb3e                 ML Quezon Taguig              taguig city         92          45          7          40     2.913043      0.489130    True
+   r8rs                        Baliuag 1          malolos bulacan         86          33          2          51     3.430233      0.383721    True
+   i8ss               Robinsons Valencia        valencia bukidnon         84          39          3          42     3.083333      0.464286    True
+   k1lr                  SM Center Ormoc              ormoc leyte         82          30          4          48     3.439024      0.365854    True
+   i5mm                   Lianas Alabang          muntinlupa city         79          29          4          46     3.341772      0.367089    True
+   q7og                       Greenhills                 san juan         58          35          6          17     2.396552      0.603448    True
+   m6al Rockwell Business Center Tower 3               pasig city         48          21          3          24     3.145833      0.437500    True
+   v4sm                SM Center Dagupan       dagupan pangasinan         42          23          5          14     2.571429      0.547619    True
+   n5yh          Baclaran Bagong Milenyo               pasay city         14           7          1           6     2.928571      0.500000   False
+   ywvy               AB Fernandez Reloc       dagupan pangasinan          5           5          0           0     1.000000      1.000000   False
+   u8in                         Dragon 8                   manila          3           0          1           2     4.333333      0.000000   False
+
+==============================================================================
+COMPLAINT CORPUS
+==============================================================================
+Branch
+Makati Avenue                       220
+Phoenix Lanang                      200
+Gaisano Grand mall mactan           170
+Lucky Gold Lifehomes                146
+Cebu Lapu-lapu                      134
+Acacia Lane                         120
+Cebu Ayala L3                       117
+Edsa Guevarra                       104
+Domestic                            104
+Gil Fernando                        104
+Taft Drive Thru                      97
+Ayala Mall Circuit                   97
+Koronadal HW DT                      94
+Cebu Gorordo                         88
+Cebu Basak mactan                    83
+Bocaue Lolomboy                      82
+South Park Mall L1 MMMU              71
+The Mind Museum                      68
+Marikina Bayan                       66
+Koronadal HW DT2                     61
+Ormoc DT                             53
+Puregold E. Rod                      49
+EDSA Kamias                          48
+Davao Magsaysay                      47
+ML Quezon Taguig                     40
+Robinsons Valencia                   35
+Greenhills                           32
+Baliuag 1                            28
+SM Center Ormoc                      26
+Lianas Alabang                       25
+SM Center Dagupan                    21
+Rockwell Business Center Tower 3     18
+
+==============================================================================
+WRITING FILES
+==============================================================================
+  jollibee_all.csv  (6287 rows)
+  jollibee_complaints.csv  (2648 rows)
+  jollibee_branch_summary.csv  (35 rows)
+
+==============================================================================
+NUMBERS TO PRESENT
+==============================================================================
+Jollibee: 35 stores matched, 6,287 labelled reviews
+Date range 2024-02-12 -> 2025-04-18
+Sentiment: Negative 3,060 (48.7%), Positive 2,611 (41.5%), Neutral 616 (9.8%)
+Near-duplicate spam dropped (>= 4 words, repeated text): 35
+Bisaya reviews dropped (scope: English/Tagalog/Taglish): 203 of 6,490
+Short reviews (<3 words), kept and flagged: 1,129 (18.0%)
+Rider-blamed reviews: 458
+Branches: 35, usable (>=30 reviews): 32
+Complaint corpus (negative, branch-attributable, usable branch): 2,648
+(.venv) PS C:\Users\Jhay Manangan\OneDrive\Documents\Visual Studio Codies\Elective4\Elective4---Sentiment-Analysis> 
+============================================================================================================================================================
+python 02b_label_check.py
+============================================================================================================================================================
+C:\Users\Jhay Manangan\OneDrive\Documents\Visual Studio Codies\Elective4\Elective4---Sentiment-Analysis\02b_label_check.py:42: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  manual = sheet["manual_label"].fillna("").astype(str).str.strip().str.capitalize()
+99 of 99 rows still need a manual_label (Negative / Neutral / Positive) in label_check_sample.csv.
+(.venv) PS C:\Users\Jhay Manangan\OneDrive\Documents\Visual Studio Codies\Elective4\Elective4---Sentiment-Analysis> 
+============================================================================================================================================================
+python 03_split.py       
+============================================================================================================================================================
+==============================================================================
+NUMBERS TO PRESENT
+==============================================================================
+Pool 6,287 -> train 5,029 | test 1,258 (stratified by sentiment, grouped by identical text, seed 42)
+Texts shared between train and test: 0
+
+Class balance:
+           train_n  train_pct  test_n  test_pct
+sentiment                                      
+Negative      2448      48.7%     612     48.6%
+Positive      2089      41.5%     522     41.5%
+Neutral        492       9.8%     124      9.9%
+
+Majority-class baseline on the test set: 48.6%
+(.venv) PS C:\Users\Jhay Manangan\OneDrive\Documents\Visual Studio Codies\Elective4\Elective4---Sentiment-Analysis> 
+============================================================================================================================================================
+python 04_train_experiments.py
+============================================================================================================================================================
+Experiments - 5,029 training reviews, 5-fold stratified CV
+
+  [ 1/29] CountVectorizer (1, 1) + MultinomialNB                  macro-F1 0.566 ± 0.019
+  [ 2/29] CountVectorizer (1, 1) + LogisticRegression             macro-F1 0.599 ± 0.009
+  [ 3/29] CountVectorizer (1, 1) + LinearSVC                      macro-F1 0.599 ± 0.023
+  [ 4/29] CountVectorizer (2, 2) + MultinomialNB                  macro-F1 0.439 ± 0.021
+  [ 5/29] CountVectorizer (2, 2) + LogisticRegression             macro-F1 0.502 ± 0.013
+  [ 6/29] CountVectorizer (2, 2) + LinearSVC                      macro-F1 0.492 ± 0.015
+  [ 7/29] CountVectorizer (3, 3) + MultinomialNB                  macro-F1 0.268 ± 0.007
+  [ 8/29] CountVectorizer (3, 3) + LogisticRegression             macro-F1 0.318 ± 0.007
+  [ 9/29] CountVectorizer (3, 3) + LinearSVC                      macro-F1 0.307 ± 0.009
+  [10/29] CountVectorizer (1, 3) + MultinomialNB                  macro-F1 0.557 ± 0.012
+  [11/29] CountVectorizer (1, 3) + LogisticRegression             macro-F1 0.600 ± 0.013
+  [12/29] CountVectorizer (1, 3) + LinearSVC                      macro-F1 0.587 ± 0.016
+  [13/29] TfidfVectorizer (1, 1) + MultinomialNB                  macro-F1 0.552 ± 0.009
+  [14/29] TfidfVectorizer (1, 1) + LogisticRegression             macro-F1 0.607 ± 0.013
+  [15/29] TfidfVectorizer (1, 1) + LinearSVC                      macro-F1 0.614 ± 0.023
+  [16/29] TfidfVectorizer (2, 2) + MultinomialNB                  macro-F1 0.432 ± 0.020
+  [17/29] TfidfVectorizer (2, 2) + LogisticRegression             macro-F1 0.540 ± 0.014
+  [18/29] TfidfVectorizer (2, 2) + LinearSVC                      macro-F1 0.531 ± 0.016
+  [19/29] TfidfVectorizer (3, 3) + MultinomialNB                  macro-F1 0.263 ± 0.007
+  [20/29] TfidfVectorizer (3, 3) + LogisticRegression             macro-F1 0.351 ± 0.009
+  [21/29] TfidfVectorizer (3, 3) + LinearSVC                      macro-F1 0.350 ± 0.009
+  [22/29] TfidfVectorizer (1, 3) + MultinomialNB                  macro-F1 0.552 ± 0.008
+  [23/29] TfidfVectorizer (1, 3) + LogisticRegression             macro-F1 0.619 ± 0.014
+  [24/29] TfidfVectorizer (1, 3) + LinearSVC                      macro-F1 0.601 ± 0.018
+  [25/29] Word+Char TF-IDF + MultinomialNB                        macro-F1 0.569 ± 0.011
+  [26/29] Word+Char TF-IDF + LogisticRegression                   macro-F1 0.615 ± 0.015
+  [27/29] Word+Char TF-IDF + LinearSVC                            macro-F1 0.618 ± 0.020
+  [28/29] Majority class (baseline)                               macro-F1 0.218 ± 0.000
+  [29/29] AFINN lexicon (baseline)                                macro-F1 0.435 ± 0.013
+
+====================================================================================================
+NUMBERS TO PRESENT - CROSS-VALIDATION (5-fold, sorted by macro-F1)
+====================================================================================================
+ rank                                                config      macro-F1  prec   rec   acc  F1 neg  F1 neu  F1 pos
+    1 TfidfVectorizer (1, 3) + LogisticRegression  <-- best 0.619 ± 0.014 0.628 0.615 0.753   0.790   0.212   0.853
+    2                 Word+Char TF-IDF + LinearSVC  (extra) 0.618 ± 0.020 0.626 0.615 0.769   0.804   0.196   0.855
+    3        Word+Char TF-IDF + LogisticRegression  (extra) 0.615 ± 0.015 0.619 0.616 0.747   0.783   0.213   0.850
+    4                    TfidfVectorizer (1, 1) + LinearSVC 0.614 ± 0.023 0.619 0.612 0.757   0.795   0.198   0.848
+    5           TfidfVectorizer (1, 1) + LogisticRegression 0.607 ± 0.013 0.619 0.615 0.714   0.743   0.225   0.854
+    6                    TfidfVectorizer (1, 3) + LinearSVC 0.601 ± 0.018 0.623 0.601 0.783   0.818   0.131   0.855
+    7           CountVectorizer (1, 3) + LogisticRegression 0.600 ± 0.013 0.606 0.600 0.761   0.793   0.167   0.841
+    8           CountVectorizer (1, 1) + LogisticRegression 0.599 ± 0.009 0.604 0.604 0.717   0.744   0.208   0.845
+    9                    CountVectorizer (1, 1) + LinearSVC 0.599 ± 0.023 0.600 0.599 0.741   0.774   0.186   0.837
+   10                    CountVectorizer (1, 3) + LinearSVC 0.587 ± 0.016 0.596 0.590 0.760   0.791   0.136   0.834
+   11             Word+Char TF-IDF + MultinomialNB  (extra) 0.569 ± 0.011 0.631 0.583 0.786   0.820   0.048   0.840
+   12                CountVectorizer (1, 1) + MultinomialNB 0.566 ± 0.019 0.627 0.580 0.783   0.818   0.044   0.835
+   13                CountVectorizer (1, 3) + MultinomialNB 0.557 ± 0.012 0.652 0.578 0.788   0.823   0.008   0.839
+   14                TfidfVectorizer (1, 1) + MultinomialNB 0.552 ± 0.009 0.550 0.575 0.786   0.821   0.000   0.836
+   15                TfidfVectorizer (1, 3) + MultinomialNB 0.552 ± 0.008 0.554 0.574 0.786   0.821   0.000   0.835
+   16           TfidfVectorizer (2, 2) + LogisticRegression 0.540 ± 0.014 0.542 0.546 0.676   0.690   0.164   0.766
+   17                    TfidfVectorizer (2, 2) + LinearSVC 0.531 ± 0.016 0.538 0.538 0.685   0.702   0.132   0.760
+   18           CountVectorizer (2, 2) + LogisticRegression 0.502 ± 0.013 0.522 0.515 0.648   0.642   0.130   0.734
+   19                    CountVectorizer (2, 2) + LinearSVC 0.492 ± 0.015 0.521 0.508 0.643   0.631   0.118   0.726
+   20                CountVectorizer (2, 2) + MultinomialNB 0.439 ± 0.021 0.549 0.461 0.638   0.719   0.019   0.577
+   21                              AFINN lexicon (baseline) 0.435 ± 0.013 0.560 0.499 0.449   0.443   0.201   0.660
+   22                TfidfVectorizer (2, 2) + MultinomialNB 0.432 ± 0.020 0.478 0.460 0.641   0.725   0.000   0.570
+   23           TfidfVectorizer (3, 3) + LogisticRegression 0.351 ± 0.009 0.477 0.408 0.507   0.330   0.085   0.636
+   24                    TfidfVectorizer (3, 3) + LinearSVC 0.350 ± 0.009 0.481 0.408 0.508   0.337   0.079   0.635
+   25           CountVectorizer (3, 3) + LogisticRegression 0.318 ± 0.007 0.489 0.391 0.488   0.270   0.059   0.623
+   26                    CountVectorizer (3, 3) + LinearSVC 0.307 ± 0.009 0.496 0.385 0.480   0.246   0.057   0.619
+   27                CountVectorizer (3, 3) + MultinomialNB 0.268 ± 0.007 0.560 0.345 0.495   0.648   0.016   0.140
+   28                TfidfVectorizer (3, 3) + MultinomialNB 0.263 ± 0.007 0.389 0.349 0.504   0.657   0.000   0.132
+   29                             Majority class (baseline) 0.218 ± 0.000 0.162 0.333 0.487   0.655   0.000   0.000
+
+Best model (proposed 24-config grid): TfidfVectorizer (1, 3) + LogisticRegression  CV macro-F1 0.619 ± 0.014, precision 0.628, recall 0.615, accuracy 75.3%
+Best extra word+char config (not selectable): Word+Char TF-IDF + LinearSVC  (rank 2) macro-F1 0.618 ± 0.020
+AFINN baseline: 2,521 of 5,029 training reviews scored 0 (-> Neutral); 2,460 contain no AFINN word.
+Saved: cv_results.csv, best_model.joblib, best_config.json
+(.venv) PS C:\Users\Jhay Manangan\OneDrive\Documents\Visual Studio Codies\Elective4\Elective4---Sentiment-Analysis> 
+============================================================================================================================================================
+python 05_evaluate.py
+============================================================================================================================================================
+==============================================================================
+NUMBERS TO PRESENT - HELD-OUT TEST SET (1,258 reviews)
+==============================================================================
+Model: TfidfVectorizer (1, 3) + LogisticRegression  (CV macro-F1 0.619)
+Test accuracy 75.4%   Test macro-F1 0.613   Majority baseline (always 'Negative') 48.6%
+
+              precision    recall  f1-score   support
+
+    Negative      0.766     0.814     0.789       612
+     Neutral      0.167     0.202     0.182       124
+    Positive      0.928     0.814     0.867       522
+
+    accuracy                          0.754      1258
+   macro avg      0.620     0.610     0.613      1258
+weighted avg      0.774     0.754     0.762      1258
+
+Confusion matrix (rows = actual, columns = predicted):
+                 pred Negative  pred Neutral  pred Positive
+actual Negative            498            94             20
+actual Neutral              86            25             13
+actual Positive             66            31            425
+
+Short reviews (<3 words): 87.5% accuracy on 232
+Longer reviews:            72.6% accuracy on 1,026
+Test texts also in train:  0 (split is grouped by identical text)
+
+Saved: predictions_test.csv, test_metrics.json
+(.venv) PS C:\Users\Jhay Manangan\OneDrive\Documents\Visual Studio Codies\Elective4\Elective4---Sentiment-Analysis> 
+============================================================================================================================================================
+python 06_extract_complaints.py
+============================================================================================================================================================
+ReviewLens complaint extraction - 2,648 negative reviews, 32 branches
+
+Top 15 complaint terms chain-wide:
+ rank      term  n_reviews
+    1   chicken        482
+    2     gravy        266
+    3     fries        259
+    4    kulang        179
+    5    burger        151
+    6   missing        126
+    7    drinks        111
+    8     spicy        101
+    9  received        101
+   10 spaghetti         96
+   11     small         93
+   12  no gravy         90
+   13  dumating         89
+   14     thigh         87
+   15      rice         83
+
+Theme coverage (share of all complaints):
+  Missing item      36.9%  (977)
+  Wrong order       21.8%  (578)
+  Late delivery     14.1%  (373)
+  Cold food          3.2%  (86)
+  Food quality       7.6%  (202)
+  Small portion      8.2%  (218)
+  Staff & service    5.1%  (136)
+  Packaging          4.3%  (114)
+  Hygiene            0.3%  (9)
+  (no theme)        18.0%  - mostly short or generic complaints
+
+Branches with a notable issue (lift > 1.3, >= 3 complaints): 26 of 32
+          Branch  n_complaints     top_issue_1  top_issue_1_lift     top_issue_2  top_issue_2_lift
+  Lianas Alabang            25   Small portion              2.92       Packaging              2.79
+ Puregold E. Rod            49    Food quality              2.68     Wrong order              1.78
+     Acacia Lane           120       Cold food              2.57 Staff & service              1.95
+ML Quezon Taguig            40       Cold food              2.31   Small portion              1.82
+ Bocaue Lolomboy            82   Small portion              2.22       Packaging              1.70
+   Edsa Guevarra           104       Cold food              2.07   Late delivery              1.84
+    Gil Fernando           104    Food quality              2.02       Cold food              1.78
+  Marikina Bayan            66   Late delivery              1.94   Small portion              1.29
+     EDSA Kamias            48    Food quality              1.91 Staff & service              1.22
+    Cebu Gorordo            88 Staff & service              1.77       Packaging              1.58

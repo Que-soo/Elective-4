@@ -1,0 +1,4 @@
+__pycache__/
+data/raw/
+# Nested duplicate working copy — it has its own .git history
+Elective4---Sentiment-Analysis/
